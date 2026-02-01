@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Babe's Day 💘</title>
+  <meta name="description" content="A romantic Valentine website for my babe." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <!-- Autoplay helper (shows only if browser blocks autoplay) -->
+  <div class="audio-gate" id="audioGate" aria-hidden="true">
+    <div class="audio-gate-card">
+      <div class="audio-gate-emoji">🧸</div>
+      <div class="audio-gate-title">My Babe’s Day</div>
+      <div class="audio-gate-sub">Tap to begin (and let the music play).</div>
+      <button class="btn btn-primary" id="startAudioBtn" type="button">Play 🎶</button>
+      <div class="audio-gate-mini">If your browser blocks autoplay, one tap is all it takes.</div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">💘</span>
+        <div>
+          <div class="brand-title">My Babe’s Day</div>
+          <div class="brand-sub" id="today"></div>
+        </div>
+      </div>
+      <div class="chip">Written with devotion by <strong>Kissinger</strong></div>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-left">
+        <div class="teddy-row" aria-hidden="true">
+          <div class="teddy">🧸</div>
+        </div>
+
+        <p class="kicker">a quiet confession</p>
+        <h1>Tilly, will you be my Valentine?</h1>
+        <p class="lead">
+          I wanted this to feel like you:
+          warm, intentional, and impossible to forget.
+          <br />
+          If love is a choice, then I choose you — slowly, tenderly, completely.
+        </p>
+
+        <div class="cta-row">
+          <button id="yesBtn" class="btn btn-primary" type="button">
+            Yes, I choose you 💞
+          </button>
+          <button id="noBtn" class="btn btn-ghost" type="button">
+            No 🙈
+          </button>
+          <button id="resetBtn" class="btn btn-soft" type="button" title="Reset">
+            Reset
+          </button>
+        </div>
+
+        <div class="status-row">
+          <span class="pill">Status</span>
+          <span id="status" class="pill pill-live">waiting…</span>
+        </div>
+
+        <p id="result" class="result" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-right">
+        <div class="heart-card">
+          <div class="heart-big">❤️</div>
+          <div class="heart-text">
+            <div class="heart-title">Tonight, I’m yours.</div>
+            <div class="heart-sub">Say yes and let the page celebrate you.</div>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-title">Private by design</div>
+          <div class="mini-sub">
+            This site stores your story/notes on this device only. No uploads. No servers. Just us.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tabs">
+      <div class="tablist" role="tablist" aria-label="Website tabs">
+        <button class="tab active" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true" type="button">
+          Our Story ✍️
+        </button>
+        <button class="tab" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" type="button">
+          Little Notes 💌
+        </button>
+      </div>
+
+      <!-- Our Story -->
+      <section class="panel active" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
+        <div class="panel-head">
+          <h2>Our history & dating dynamic</h2>
+          <p class="muted">
+            This is our timeline in feelings — the seasons we became us.
+            Saved privately on this device.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="storyTitle">Title</label>
+            <input id="storyTitle" type="text" placeholder="e.g., Our Love Story 💘" />
+          </div>
+          <div class="field">
+            <label for="storyVibe">Our vibe</label>
+            <input id="storyVibe" type="text" placeholder="e.g., soft devotion + deep comfort + choosing each other 😌✨" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="storyText">Our story</label>
+          <textarea id="storyText" rows="12" placeholder="Write your story here…"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="saveStory" class="btn btn-soft" type="button">Save 💾</button>
+          <button id="clearStory" class="btn btn-ghost" type="button">Clear</button>
+          <button id="demoStory" class="btn btn-ghost" type="button">Fill example</button>
+        </div>
+
+        <div class="story-meta">
+          <span id="storyStatus" class="muted">Nothing saved yet.</span>
+        </div>
+
+        <div class="preview">
+          <div class="preview-title">Preview</div>
+          <pre id="storyPreview"></pre>
+        </div>
+      </section>
+
+      <!-- Little Notes -->
+      <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+        <div class="panel-head">
+          <h2>Little notes for you</h2>
+          <p class="muted">Tiny lines that feel like a kiss on the forehead.</p>
+        </div>
+
+        <div class="notes">
+          <div class="note">If you’re near, the world softens.</div>
+          <div class="note">I like you slowly. I love you deliberately.</div>
+          <div class="note">You don’t just light up a room — you calm it.</div>
+          <div class="note">I want every version of you, even the quiet ones.</div>
+          <div class="note">If you say yes, I’ll make it unforgettable.</div>
+        </div>
+
+        <div class="btn-row">
+          <button id="addNote" class="btn btn-soft" type="button">Add your own note</button>
+          <button id="clearNotes" class="btn btn-ghost" type="button">Clear notes</button>
+        </div>
+
+        <div id="customNotes" class="notes" style="margin-top:12px;"></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <small>My Babe’s Day • <span id="year"></span></small>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
